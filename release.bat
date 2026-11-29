@@ -30,7 +30,7 @@ XCOPY ".\localized\en\st_menu.str" ".\english\localizedstrings\st_menu.str" /Y
 XCOPY ".\localized\en\st_perks.str" ".\english\localizedstrings\st_perks.str" /Y
 XCOPY ".\localized\en\zone.str" ".\english\localizedstrings\zone.str" /Y
 
-cmd /c builder
+cmd /c builder.bat release
 
 XCOPY "zone\mod.ff" "%RELEASE_DIR%\%EN_NAME%\zm_strattester\" /Y
 
@@ -53,7 +53,7 @@ XCOPY ".\localized\ja\st_menu.str" ".\english\localizedstrings\st_menu.str" /Y
 XCOPY ".\localized\ja\st_perks.str" ".\english\localizedstrings\st_perks.str" /Y
 XCOPY ".\localized\ja\zone.str" ".\english\localizedstrings\zone.str" /Y
 
-cmd /c builder
+cmd /c builder.bat release
 
 XCOPY "zone\mod.ff" "%RELEASE_DIR%\%JA_NAME%\zm_strattester\" /Y
 
@@ -76,7 +76,7 @@ XCOPY ".\localized\es\st_menu.str" ".\english\localizedstrings\st_menu.str" /Y
 XCOPY ".\localized\es\st_perks.str" ".\english\localizedstrings\st_perks.str" /Y
 XCOPY ".\localized\es\zone.str" ".\english\localizedstrings\zone.str" /Y
 
-cmd /c builder
+cmd /c builder.bat release
 
 XCOPY "zone\mod.ff" "%RELEASE_DIR%\%ES_NAME%\zm_strattester\" /Y
 
@@ -99,7 +99,7 @@ XCOPY ".\localized\pt\st_menu.str" ".\english\localizedstrings\st_menu.str" /Y
 XCOPY ".\localized\pt\st_perks.str" ".\english\localizedstrings\st_perks.str" /Y
 XCOPY ".\localized\pt\zone.str" ".\english\localizedstrings\zone.str" /Y
 
-cmd /c builder
+cmd /c builder.bat release
 
 XCOPY "zone\mod.ff" "%RELEASE_DIR%\%PT_NAME%\zm_strattester\" /Y
 
@@ -122,7 +122,7 @@ XCOPY ".\localized\gl\st_menu.str" ".\english\localizedstrings\st_menu.str" /Y
 XCOPY ".\localized\gl\st_perks.str" ".\english\localizedstrings\st_perks.str" /Y
 XCOPY ".\localized\gl\zone.str" ".\english\localizedstrings\zone.str" /Y
 
-cmd /c builder
+cmd /c builder.bat release
 
 XCOPY "zone\mod.ff" "%RELEASE_DIR%\%GL_NAME%\zm_strattester\" /Y
 
@@ -132,7 +132,7 @@ popd
 
 rmdir /S /Q "%RELEASE_DIR%\%GL_NAME%"
 del /Q "%RELEASE_DIR%\mod.iwd"
-rd /s /q "%MOD_BASE%\zone"
+if exist "zone" rd /s /q "zone"
 
 endlocal
 pause

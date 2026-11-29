@@ -25,7 +25,7 @@ XCOPY "%MOD_BASE%\mod.iwd" "%PLUTONIUM_MODS%\%MOD_NAME%\mod.iwd" /Y
 XCOPY "%MOD_BASE%\docs\scriptdata" "%PLUTONIUM_MODS%\%MOD_NAME%\scriptdata" /E /I /Y
 
 del /Q "%MOD_BASE%\mod.iwd"
-rd /s /q "%MOD_BASE%\zone"
+if /I not "%~1"=="release" rd /s /q "%MOD_BASE%\zone"
 
 ) ELSE (
 COLOR C
