@@ -228,6 +228,24 @@ LANG_ENGLISH        "タービン電力"
 REFERENCE           ST_MENU_HUD_TURBINE_POWER_DESC
 LANG_ENGLISH     "タービンの残りの電力を表示します"
 
+REFERENCE           ST_MENU_HUD_ACTIVE_ZONES
+LANG_ENGLISH        "有効なスポーン"
+
+REFERENCE           ST_MENU_HUD_ACTIVE_ZONES_DESC
+LANG_ENGLISH        "有効なスポーンを表示します"
+
+REFERENCE           ST_MENU_HUD_EYE_GLOW_LEAK
+LANG_ENGLISH        "風の杖による変数漏れ"
+
+REFERENCE           ST_MENU_HUD_EYE_GLOW_LEAK_DESC
+LANG_ENGLISH        "風の杖で地面スポーンをキルした際のエラーを表示します"
+
+REFERENCE           ST_MENU_HUD_DROP_TRACKER
+LANG_ENGLISH        "ドロップトラッカー"
+
+REFERENCE           ST_MENU_HUD_DROP_TRACKER_DESC
+LANG_ENGLISH        "ドロップサイクルを表示します"
+
 // PESTAÑA MAP SETTINGS
 
 REFERENCE           ST_MENU_MAP_FARM_DEPART

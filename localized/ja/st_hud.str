@@ -66,4 +66,13 @@ LANG_ENGLISH        "^3現在のラウンドでのジェネレーターキル: ^
 REFERENCE           ST_HUD_TURBINE_POWER
 LANG_ENGLISH        "^3タービン残電力: ^5"
 
+REFERENCE           ST_HUD_ACTIVE_ZONES
+LANG_ENGLISH        "^3有効なスポーン: ^5"
+
+REFERENCE           ST_HUD_EYE_GLOW_LEAK
+LANG_ENGLISH        "^3風の上による変数漏れ: ^5"
+
+REFERENCE           ST_HUD_DROP_TRACKER
+LANG_ENGLISH        "^3ドロップ: ^5"
+
 ENDMARKER
