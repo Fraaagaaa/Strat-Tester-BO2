@@ -1,3 +1,30 @@
+# 2.9
+Features added:
+- Drop Cycle tracker
+- Eye Glow Leak for buried and origins
+- Active zones display
+- Generator kills tracker in total and this round
+- Resonator kills average
+- Turbine battery dislplay
+- Button for giving all perman perks to the player in the map tab
+
+Fixes:
+- Resonator kills will be displayed on all players
+- Loadouts can now be used when playing nopower
+- Players will not get mulekick's starting weapon if they activate mulekick after the start
+- Respawner timer no longer flickers in the blackencreen
+- Zone display no longer flickers when changing zone (while beeing disabled)
+- Box hits not updating
+
+Changes:
+- The STRAT TESTER menu is now on the main pause menu, instead of inside the options menu.
+- The START TESTER menu is now inaccessible from the main menu.
+- Averages now round to 2 decimals, sph included
+- On buried, all brarricades will be destroyed except the two located next to the armory
+- On Buried, the fountains will be broken
+- Golden shovel and helmet will be given to all players since players now use pause_hard
+- The `!remaining` has a new alias: `!rem`
+
 # 2.8 - Buildable refactor
 Features added:
 - Buildables in Buried can now be toggled inside the menu.
