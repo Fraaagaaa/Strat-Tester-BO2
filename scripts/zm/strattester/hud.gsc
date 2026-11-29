@@ -831,7 +831,8 @@ activeZones()
     self.activeZones = createfontstring("objective", 1);
     self.activeZones.hidewheninmenu = true;
     self.activeZones.x = 0;
-    self.activeZones.y = 15;
+    self.activeZones.y = 30;
+    if(isorigins()) self.activeZones.y = 50;
     self.activeZones.aligny = "top";
     self.activeZones.alignx = "left";
     self.activeZones.label = &"ST_HUD_ACTIVE_ZONES";
