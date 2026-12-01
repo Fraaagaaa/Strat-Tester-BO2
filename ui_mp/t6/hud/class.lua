@@ -63,6 +63,13 @@ CoD.Class.StratTesterButtonPressed = function ( menu, event )
 	menu:close()
 end
 
+CoD.Class.ErrorsButtonPressed = function ( menu, event )
+    menu:saveState()
+    local errorsMenu = menu:openMenu( "StratTesterErrorsMenu", event.controller )
+    errorsMenu:setPreviousMenu( "class" )
+    menu:close()
+end
+
 CoD.Class.EndGameButtonPressed = function ( f7_arg0, f7_arg1 )
 	f7_arg0:openPopup( "EndGamePopup", f7_arg1.controller )
 end
@@ -122,6 +129,7 @@ CoD.Class.PrepareClassButtonList = function ( f12_arg0, f12_arg1 )
 			end
 		end
 		CoD.Class.AddButton( f12_arg1, "STRAT TESTER", "open_strattester" )
+		CoD.Class.AddButton( f12_arg1, "ERRORS", "open_errors" )
 		CoD.Class.AddButton( f12_arg1, Engine.Localize( "MENU_OPTIONS_CAPS" ), "open_options" )
 		CoD.Class.AddButton( f12_arg1, "PAUSE HARD", "pause_hard" )
 	else
@@ -217,6 +225,7 @@ LUI.createMenu.class = function ( f13_arg0 )
 		f13_local1:registerEventHandler( "soloResumeGame", CoD.Class.ResumeGameButtonPressed )
 		f13_local1:registerEventHandler( "openRestartGamePopup", CoD.Class.RestartGameButtonPressed )
 		f13_local1:registerEventHandler( "open_strattester", CoD.Class.StratTesterButtonPressed )
+		f13_local1:registerEventHandler( "open_errors", CoD.Class.ErrorsButtonPressed )
 		f13_local1:registerEventHandler( "pause_hard", CoD.Class.PauseHardButtonPressed )
 	end
 	local f13_local3 = UIExpression.TableLookup( f13_arg0, UIExpression.GetCurrentMapTableName(), 0, UIExpression.DvarString( nil, "mapname" ), 3 )

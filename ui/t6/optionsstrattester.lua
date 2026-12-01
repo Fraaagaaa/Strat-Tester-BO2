@@ -961,3 +961,93 @@ CoD.StratTester.OnNotargetChanged = function ( choice, isUserRequest )
     Engine.SendMenuResponse( controller, "restartgamepopup", "st_notarget+" .. tostring( choice.value ) )
     Engine.SetDvar( choice.parentSelectorButton.m_profileVarName, choice.value )
 end
+
+-- ERRORS
+CoD.StratTester.CreateErrorsTab = function ( Tab, LocalClientIndex )
+    local Container = LUI.UIContainer.new()
+    local ButtonList = CoD.Options.CreateButtonList()
+
+    Tab.buttonList = ButtonList
+    Container:addElement( ButtonList )
+
+    local Tracker1Choice = ButtonList:addHardwareProfileLeftRightSelector(
+        "RESET",
+        "cg_drawReset",
+        "Display reset information."
+    )
+    CoD.StratTester.AddChoices_OnOrOff( Tracker1Choice, 0 )
+
+    local Tracker2Choice = ButtonList:addHardwareProfileLeftRightSelector(
+        "SCRIPT USAGE",
+        "cg_drawScriptUsage",
+        "Display script usage."
+    )
+    CoD.StratTester.AddChoices_OnOrOff( Tracker2Choice, 0 )
+
+    local Tracker3Choice = ButtonList:addHardwareProfileLeftRightSelector(
+        "ENTITY USAGE",
+        "cg_drawEntityUsage",
+        "Display entity usage."
+    )
+    CoD.StratTester.AddChoices_OnOrOff( Tracker3Choice, 0 )
+
+    local Tracker4Choice = ButtonList:addHardwareProfileLeftRightSelector(
+        "ANIM INFO",
+        "cg_drawAnimInfo",
+        "Display animation information."
+    )
+    CoD.StratTester.AddChoices_OnOrOff( Tracker4Choice, 0 )
+
+    local Tracker5Choice = ButtonList:addHardwareProfileLeftRightSelector(
+        "MEM USAGE",
+        "cg_drawMemUsage",
+        "Display memory usage."
+    )
+    CoD.StratTester.AddChoices_OnOrOff( Tracker5Choice, 0 )
+
+    local Tracker6Choice = ButtonList:addHardwareProfileLeftRightSelector(
+        "STRING USAGE",
+        "cg_drawStringUsage",
+        "Display string usage."
+    )
+    CoD.StratTester.AddChoices_OnOrOff( Tracker6Choice, 0 )
+
+    local Tracker7Choice = ButtonList:addHardwareProfileLeftRightSelector(
+        "VIEW ANGLES",
+        "cg_drawViewAngles",
+        "Display view angles."
+    )
+    CoD.StratTester.AddChoices_OnOrOff( Tracker7Choice, 0 )
+
+    local Tracker8Choice = ButtonList:addHardwareProfileLeftRightSelector(
+        "SOUNDDONE REFCOUNT",
+        "cg_drawSounddoneRefCount",
+        "Display sounddone reference count."
+    )
+    CoD.StratTester.AddChoices_OnOrOff( Tracker8Choice, 0 )
+
+    return Container
+end
+
+LUI.createMenu.StratTesterErrorsMenu = function ( LocalClientIndex )
+    local menu = CoD.Menu.New( "StratTesterErrorsMenu" )
+    menu:addTitle( "ERRORS", LUI.Alignment.Center )
+    menu:addBackButton()
+    menu:registerEventHandler( "button_prompt_back", CoD.StratTester.Back )
+    menu:registerEventHandler( "tab_changed", function ( Widget, SettingsTab )
+        Widget.buttonList = Widget.tabManager.buttonList
+        local button = Widget.buttonList:getFirstChild()
+        while button and not button.m_focusable do
+            button = button:getNextSibling()
+        end
+        if button then
+            button:processEvent( { name = "gain_focus" } )
+        end
+    end )
+    menu:setAlpha( 1 )
+
+    local SettingsTabs = CoD.Options.SetupTabManager( menu, 500 )
+    SettingsTabs:addTab( LocalClientIndex, "ERRORS", CoD.StratTester.CreateErrorsTab )
+    SettingsTabs:loadTab( LocalClientIndex, 1 )
+    return menu
+end
