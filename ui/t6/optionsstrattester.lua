@@ -1029,6 +1029,32 @@ CoD.StratTester.CreateErrorsTab = function ( Tab, LocalClientIndex )
     return Container
 end
 
+CoD.StratTester.CreateDumpsTab = function ( Tab, LocalClientIndex )
+    local Container = LUI.UIContainer.new()
+    local ButtonList = CoD.Options.CreateButtonList()
+
+    Tab.buttonList = ButtonList
+    Container:addElement( ButtonList )
+
+    local function AddDumpButton( label, description, command )
+        local button = ButtonList:addButton( label, description )
+        button:registerEventHandler( "button_action", function ( element, event )
+            Engine.Exec( event.controller or LocalClientIndex, command )
+        end )
+    end
+
+    AddDumpButton( "SCRIPT USAGE", "Print script usage to the console.", "scriptUsage" )
+    AddDumpButton( "STRING USAGE", "Print string and memory tree usage to the console.", "stringUsage" )
+    AddDumpButton( "UPDATE HUNK USAGE", "Execute updatehunkusage.", "updatehunkusage" )
+    AddDumpButton( "MEM INFO", "Print hunk and memory usage to the console.", "meminfo" )
+    AddDumpButton( "CLIENT FIELDS", "Print registered client fields to the console.", "printclientfields" )
+    AddDumpButton( "CLIENT FIELD ALLOCATIONS", "Print client field allocations to the console.", "printclientfieldallocations" )
+    ButtonList:addSpacer( CoD.CoD9Button.Height / 2 )
+    AddDumpButton( "DUMP ALL", "Execute all diagnostic commands.", "scriptUsage; stringUsage; updatehunkusage; meminfo; printclientfields; printclientfieldallocations" )
+
+    return Container
+end
+
 LUI.createMenu.StratTesterErrorsMenu = function ( LocalClientIndex )
     local menu = CoD.Menu.New( "StratTesterErrorsMenu" )
     menu:addTitle( "ERRORS", LUI.Alignment.Center )
@@ -1048,6 +1074,7 @@ LUI.createMenu.StratTesterErrorsMenu = function ( LocalClientIndex )
 
     local SettingsTabs = CoD.Options.SetupTabManager( menu, 500 )
     SettingsTabs:addTab( LocalClientIndex, "ERRORS", CoD.StratTester.CreateErrorsTab )
+    SettingsTabs:addTab( LocalClientIndex, "DUMPS", CoD.StratTester.CreateDumpsTab )
     SettingsTabs:loadTab( LocalClientIndex, 1 )
     return menu
 end

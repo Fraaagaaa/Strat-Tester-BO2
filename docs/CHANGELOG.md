@@ -1,5 +1,7 @@
 # 2.9
 Features added:
+- Error trackers in the menu
+- Error dump in the menu
 - Drop Cycle tracker
 - Eye Glow Leak for buried and origins
 - Active zones display
